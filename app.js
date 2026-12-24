@@ -91,4 +91,18 @@ window.addEventListener('load', () => {
     } else {
         el.textContent = 'Добро пожаловать в магазин «Ортоника»!';
     }
+
+    // Читаем start_param из deep link и переключаем экран
+    const startParam = window.WebApp?.initDataUnsafe?.start_param;
+
+    if (startParam === 'news') {
+        showScreen('news');
+    } else if (startParam === 'catalog_orthonica') {
+        openCatalog('orthonica');
+    } else if (startParam === 'catalog2') {
+        openCatalog('catalog2');
+    } else if (startParam === 'catalog3') {
+        openCatalog('catalog3');
+    }
+    // Если start_param пустой или неизвестный — остаёмся на главном экране
 });
