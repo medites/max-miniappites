@@ -28,6 +28,13 @@
       <button class="back-btn" onclick="showScreen('home')">←</button>
       <h2 id="catalog-title">Каталог</h2>
     </div>
+
+    <div class="search-wrap">
+      <input type="text" id="catalog-search" class="search-input"
+             placeholder="Поиск по названию или артикулу..."
+             oninput="filterCatalog()">
+    </div>
+
     <div id="catalog-list" class="catalog-list"></div>
   </section>
 
@@ -71,7 +78,6 @@
 
 </div>
 <script src="data.js"></script>
-<script src="app.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
