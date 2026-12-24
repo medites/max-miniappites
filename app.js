@@ -104,7 +104,7 @@ window.addEventListener('load', () => {
     if (user) {
         el.textContent = `Здравствуйте, ${user.first_name}!`;
     } else {
-        el.textContent = 'Добро пожаловать в магазин «Ортоника»!';
+        el.textContent = 'Добро пожаловать в мини-приложение «ИТЕС»!';
     }
 
     const startParam = window.WebApp?.initDataUnsafe?.start_param;
