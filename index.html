@@ -1,27 +1,75 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Мини-приложение</title>
-  <!-- Это обязательно: подключение моста MAX -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ортоника — мини-приложение</title>
   <script src="https://st.max.ru/js/max-web-app.js"></script>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<h1>Привет!</h1>
-<p id="user-name">Загрузка...</p>
-<button id="btn">Нажми меня</button>
+<div id="app">
 
-<script>
-  // Чтение данных пользователя (только для отображения, не для проверки безопасности)
-  const user = window.WebApp?.initDataUnsafe?.user;
-  if (user) {
-    document.getElementById('user-name').textContent = 'Привет, ' + user.first_name;
-  }
+  <!-- ЭКРАН 1: ГЛАВНЫЙ -->
+  <section id="screen-home" class="screen active">
+    <h1>Добро пожаловать!</h1>
+    <p id="greeting">Загрузка...</p>
+    <div class="menu-buttons">
+      <button class="menu-btn" onclick="showScreen('news')">Новости</button>
+      <button class="menu-btn" onclick="openCatalog('orthonica')">Каталог Ортоника</button>
+      <button class="menu-btn" onclick="openCatalog('catalog2')">Каталог 2</button>
+      <button class="menu-btn" onclick="openCatalog('catalog3')">Каталог 3</button>
+    </div>
+  </section>
 
-  // Простая логика кнопки
-  document.getElementById('btn').addEventListener('click', () => {
-    alert('Ты нажал кнопку!');
-  });
-</script>
+  <!-- ЭКРАН 2: КАТАЛОГ -->
+  <section id="screen-catalog" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" onclick="showScreen('home')">←</button>
+      <h2 id="catalog-title">Каталог</h2>
+    </div>
+    <div id="catalog-list" class="catalog-list"></div>
+  </section>
+
+  <!-- ЭКРАН 3: ТОВАР -->
+  <section id="screen-product" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" onclick="backToCatalog()">←</button>
+      <h2>Карточка товара</h2>
+    </div>
+    <div id="product-content" class="product-content"></div>
+  </section>
+
+  <!-- ЭКРАН НОВОСТИ -->
+  <section id="screen-news" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" onclick="showScreen('home')">←</button>
+      <h2>Новости</h2>
+    </div>
+
+    <div class="news-list">
+
+      <div class="news-card">
+        <h3>Мы открылись! 🎉</h3>
+        <p>Мы создали эту страничку и очень рады видеть вас здесь. Здесь вы найдёте новости, акции и каталог товаров. Спасибо, что зашли!</p>
+      </div>
+
+      <div class="news-card">
+        <h3>Акция в декабре</h3>
+        <img src="news-stul.png" alt="Акция в декабре — санитарный стул TU 3" class="news-img">
+        <p class="news-price-old">Старая цена: <s>3900 ₽</s></p>
+        <p class="news-price-new">Новая цена: <b>3500 ₽</b></p>
+        <p class="news-price-more">При покупке от 2 шт.: <b>3100 ₽</b></p>
+        <p class="news-desc">
+          Санитарный стул TU 3 (пр-во Китай) имеет откидные подлокотники с мягкими накладками для облегчения пересаживания и быстросъемную спинку.
+          Регулируемые по высоте ножки позволяют настроить сиденье на нужную высоту, учитывая рост пользователя.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+<script src="app.js"></script>
 </body>
 </html>
