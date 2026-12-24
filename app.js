@@ -23,6 +23,10 @@ function showScreen(id) {
 
 // Открыть каталог
 function openCatalog(key) {
+    if (!catalogs[key]) {
+        showScreen('home');
+        return;
+    }
     currentCatalog = key;
     const cat = catalogs[key];
     document.getElementById('catalog-title').textContent = cat.title;
@@ -57,6 +61,7 @@ function openCatalog(key) {
 // Открыть товар
 function openProduct(id) {
     const cat = catalogs[currentCatalog];
+    if (!cat) return;
     const p = cat.products.find(x => x.id === id);
     if (!p) return;
 
