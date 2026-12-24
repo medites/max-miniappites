@@ -46,6 +46,20 @@ p { color: #555; margin-bottom: 16px; }
     color: #2e7d6f;
 }
 
+/* Поиск */
+.search-wrap { margin-bottom: 12px; }
+
+.search-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d0d7de;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fff;
+    outline: none;
+}
+.search-input:focus { border-color: #2e7d6f; }
+
 /* Список каталога */
 .catalog-list { display: flex; flex-direction: column; gap: 12px; }
 
