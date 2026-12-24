@@ -1,5 +1,6 @@
 let currentCatalog = null;
 let cart = [];
+let searchQuery = '';
 
 function showScreen(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -9,18 +10,34 @@ function showScreen(id) {
 function openCatalog(key) {
     if (!catalogs[key]) { showScreen('home'); return; }
     currentCatalog = key;
-    const cat = catalogs[key];
+    searchQuery = '';
+
+    const searchInput = document.getElementById('catalog-search');
+    if (searchInput) searchInput.value = '';
+
+    renderCatalog();
+    showScreen('catalog');
+}
+
+function renderCatalog() {
+    const cat = catalogs[currentCatalog];
     document.getElementById('catalog-title').textContent = cat.title;
     const list = document.getElementById('catalog-list');
     list.innerHTML = '';
 
-    if (!cat.products.length) {
+    const query = searchQuery.trim().toLowerCase();
+    const products = cat.products.filter(p => {
+        if (!query) return true;
+        return p.name.toLowerCase().includes(query) ||
+            p.article.toLowerCase().includes(query);
+    });
+
+    if (!products.length) {
         list.innerHTML = '<p>Товары пока не добавлены.</p>';
-        showScreen('catalog');
         return;
     }
 
-    cat.products.forEach(p => {
+    products.forEach(p => {
         const card = document.createElement('div');
         card.className = 'product-card';
         card.onclick = () => openProduct(p.id);
@@ -34,8 +51,12 @@ function openCatalog(key) {
         `;
         list.appendChild(card);
     });
+}
 
-    showScreen('catalog');
+function filterCatalog() {
+    const searchInput = document.getElementById('catalog-search');
+    searchQuery = searchInput ? searchInput.value : '';
+    renderCatalog();
 }
 
 function openProduct(id) {
